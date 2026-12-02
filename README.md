@@ -46,6 +46,7 @@ Open http://localhost:8080 (service workers need http://localhost or https).
 - .xlsx export keeps values/formulas/number formats (SheetJS community edition cannot write colors/bold).
 - .pptx export keeps text, images, themes, notes and transitions (Flip/Cube become Fade); element animations play in Present mode inside the app.
 - Image Resizer can limit the output to a chosen size (e.g. 200 KB or 1 MB): it tunes quality first, then reduces dimensions only if needed.
+- Spreadsheet works like the Google Sheets app: a file list with a + button, a full-screen editor, formula bar and formatting toolbar when a cell is selected, sheet tabs otherwise. Every change auto-saves; the save icon downloads the .xlsx.
 - Spreadsheet formulas: SUM AVERAGE MIN MAX COUNT COUNTA IF ROUND ABS SQRT POWER MOD PRODUCT AND OR NOT CONCAT LEN UPPER LOWER TRIM and + - * / ^ & comparisons.
 - To update after changing files, bump `VERSION` in `sw.js`.
 
