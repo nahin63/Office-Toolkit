@@ -1,21 +1,29 @@
-/* Spreadsheet - Developed by Nahin */
+/* Spreadsheet - Google Sheets style - Developed by Nahin */
 (() => {
 App.addLang({
-  s_undo: 'Undo', s_bold: 'Bold', s_tc: 'Text color', s_bg: 'Fill color', s_nf: 'Number format', s_g: 'General', s_2: '0.00', s_n: '1,234.00', s_c: 'Currency $', s_p: 'Percent', s_addr: '+ Row', s_delr: '- Row', s_addc: '+ Col', s_delc: '- Col',
-  s_range: 'Range', s_fd: 'Fill down', s_fr: 'Fill right', s_chart: 'Chart', s_import: 'Import', s_export: 'Export', s_clear: 'Clear', s_bar: 'Bar', s_line: 'Line', s_pie: 'Pie', s_pngs: 'Save PNG',
-  s_rename: 'Sheet name:', s_rangeon: 'Range mode ON: tap cells to extend selection', s_sel: 'Select cells with numbers first', s_big: 'Large file: only the first 1500 rows / 52 columns were loaded', s_delsheet: 'Delete this sheet?', s_fx: 'Enter value or formula (=SUM(A1:A5))',
+  s_title: 'Untitled spreadsheet', s_sort: 'Last modified', s_new: 'New spreadsheet', s_import: 'Import file', s_none: 'None', s_empty: 'No spreadsheets yet. Tap + to create one.',
+  s_auto: 'Spreadsheets save automatically. Open one and tap the save icon to download it.', s_enter: 'Enter text or formula', s_rename: 'Rename', s_dup: 'Duplicate', s_del: 'Delete', s_dl: 'Download .xlsx', s_dlcsv: 'Download .csv',
+  s_chart: 'Insert chart', s_ira: 'Insert row above', s_irb: 'Insert row below', s_ica: 'Insert column left', s_icb: 'Insert column right', s_dr: 'Delete row', s_dc: 'Delete column', s_fd: 'Fill down', s_fr: 'Fill right', s_clear: 'Clear cells',
+  s_all: 'All sheets', s_ml: 'Move left', s_mr: 'Move right', s_fmt: 'Format cells', s_nf: 'Number format', s_g: 'General', s_2: '0.00', s_n: '1,234.00', s_c: 'Currency $', s_p: 'Percent', s_fs: 'Font size',
+  s_al: 'Alignment', s_tc: 'Text color', s_bgc: 'Fill color', s_custom: 'Custom', s_dsq: 'Delete this sheet?', s_dssq: 'Delete this spreadsheet permanently?', s_shn: 'Sheet name:', s_ssn: 'Spreadsheet name:',
+  s_sel: 'Select cells with numbers first', s_big: 'Large file: only the first 1500 rows / 52 columns were loaded', s_bar: 'Bar', s_line: 'Line', s_pie: 'Pie', s_pngs: 'Save PNG', s_dragfill: 'Drag to fill', s_open: 'Open', s_more: 'More', s_text: 'Text',
 }, {
-  s_undo: 'আনডু', s_bold: 'বোল্ড', s_tc: 'লেখার রং', s_bg: 'ঘরের রং', s_nf: 'নাম্বার ফরম্যাট', s_g: 'সাধারণ', s_2: '0.00', s_n: '1,234.00', s_c: 'কারেন্সি $', s_p: 'শতাংশ', s_addr: '+ সারি', s_delr: '- সারি', s_addc: '+ কলাম', s_delc: '- কলাম',
-  s_range: 'রেঞ্জ', s_fd: 'নিচে ভরুন', s_fr: 'ডানে ভরুন', s_chart: 'চার্ট', s_import: 'ইমপোর্ট', s_export: 'এক্সপোর্ট', s_clear: 'মুছুন', s_bar: 'বার', s_line: 'লাইন', s_pie: 'পাই', s_pngs: 'PNG সেভ',
-  s_rename: 'শিটের নাম:', s_rangeon: 'রেঞ্জ মোড চালু: ঘরে ট্যাপ করে সিলেকশন বাড়ান', s_sel: 'আগে সংখ্যাসহ ঘর সিলেক্ট করুন', s_big: 'বড় ফাইল: প্রথম ১৫০০ সারি / ৫২ কলাম লোড হয়েছে', s_delsheet: 'এই শিট মুছবেন?', s_fx: 'মান বা ফর্মুলা লিখুন (=SUM(A1:A5))',
+  s_title: 'নামহীন স্প্রেডশিট', s_sort: 'সর্বশেষ পরিবর্তন', s_new: 'নতুন স্প্রেডশিট', s_import: 'ফাইল ইমপোর্ট', s_none: 'কিছু না', s_empty: 'এখনো কোনো স্প্রেডশিট নেই। বানাতে + চাপুন।',
+  s_auto: 'স্প্রেডশিট নিজে থেকেই সেভ হয়। খুলে সেভ আইকনে চাপলে ডাউনলোড হবে।', s_enter: 'লেখা বা ফর্মুলা দিন', s_rename: 'নাম বদল', s_dup: 'কপি', s_del: 'মুছুন', s_dl: '.xlsx ডাউনলোড', s_dlcsv: '.csv ডাউনলোড',
+  s_chart: 'চার্ট বসান', s_ira: 'উপরে সারি যোগ', s_irb: 'নিচে সারি যোগ', s_ica: 'বাঁয়ে কলাম যোগ', s_icb: 'ডানে কলাম যোগ', s_dr: 'সারি মুছুন', s_dc: 'কলাম মুছুন', s_fd: 'নিচে ভরুন', s_fr: 'ডানে ভরুন', s_clear: 'ঘর খালি করুন',
+  s_all: 'সব শিট', s_ml: 'বাঁয়ে সরান', s_mr: 'ডানে সরান', s_fmt: 'ঘরের ফরম্যাট', s_nf: 'নাম্বার ফরম্যাট', s_g: 'সাধারণ', s_2: '0.00', s_n: '1,234.00', s_c: 'কারেন্সি $', s_p: 'শতাংশ', s_fs: 'ফন্ট সাইজ',
+  s_al: 'অ্যালাইনমেন্ট', s_tc: 'লেখার রং', s_bgc: 'ঘরের রং', s_custom: 'কাস্টম', s_dsq: 'এই শিট মুছবেন?', s_dssq: 'স্প্রেডশিটটি চিরতরে মুছবেন?', s_shn: 'শিটের নাম:', s_ssn: 'স্প্রেডশিটের নাম:',
+  s_sel: 'আগে সংখ্যাসহ ঘর সিলেক্ট করুন', s_big: 'বড় ফাইল: প্রথম ১৫০০ সারি / ৫২ কলাম লোড হয়েছে', s_bar: 'বার', s_line: 'লাইন', s_pie: 'পাই', s_pngs: 'PNG সেভ', s_dragfill: 'টেনে ভরুন', s_open: 'খুলুন', s_more: 'আরও', s_text: 'লেখা',
 });
 const FE = Formula.FErr, CN = Formula.colName;
 const NF = { g: 'General', 2: '0.00', n: '#,##0.00', c: '$#,##0.00', p: '0.00%' };
-const T = { libs: ['libs/xlsx.full.min.js'], fileId: null, rangeMode: false, undo: [], sel: { r1: 0, c1: 0, r2: 0, c2: 0 }, cur: { r: 0, c: 0 }, editing: null,
-  book: { sheets: [{ name: 'Sheet1', cells: {}, rows: 100, cols: 26 }], cur: 0 } };
+const newBook = () => ({ sheets: [{ name: 'Sheet1', cells: {}, rows: 100, cols: 26 }], cur: 0 });
+const T = { libs: ['libs/xlsx.full.min.js'], emptyMsg: 's_auto', doc: null, open: false, active: false, fillMode: false, undo: [], redo: [], sel: { r1: 0, c1: 0, r2: 0, c2: 0 }, cur: { r: 0, c: 0 }, editing: null, book: newBook() };
 const sh = () => T.book.sheets[T.book.cur];
+const dump = b => JSON.stringify(b, (k, v) => k === '_c' ? undefined : v);
 const K = (r, c) => r + ',' + c;
 const CIRC = {};
+let saveT = null;
 
 /* ---------- evaluation ---------- */
 function evalVal(s, r, c) {
@@ -50,19 +58,21 @@ function display(s, r, c) {
 }
 
 /* ---------- state helpers ---------- */
-function snap() { try { T.undo.push(JSON.stringify(T.book)); if (T.undo.length > 25) T.undo.shift(); } catch (e) { } }
-function changed() { recalc(); paint(); showFx(); App.touch('sheet'); }
+function snap() { try { T.undo.push(dump(T.book)); if (T.undo.length > 30) T.undo.shift(); T.redo = []; } catch (e) { } }
+function changed() { recalc(); paint(); showFx(); mark(); }
 function setRaw(r, c, v, keepStyle = true) {
   const s = sh(), k = K(r, c), old = s.cells[k]; v = v == null ? '' : v;
-  if (v === '' && !(old && (old.b || old.c || old.bg || (old.nf && old.nf !== 'g')))) { delete s.cells[k]; return; }
+  if (v === '' && !(old && Object.keys(old).some(x => x !== 'v' && old[x] && old[x] !== 'g'))) { delete s.cells[k]; return; }
   s.cells[k] = { ...(keepStyle && old ? old : {}), v };
 }
 const norm = () => { const q = T.sel; return { r1: Math.min(q.r1, q.r2), r2: Math.max(q.r1, q.r2), c1: Math.min(q.c1, q.c2), c2: Math.max(q.c1, q.c2) }; };
 function eachSel(fn) { const q = norm(); for (let r = q.r1; r <= q.r2; r++) for (let c = q.c1; c <= q.c2; c++) fn(r, c); }
 
+
 /* ---------- grid ---------- */
+const CW = 104;
 function buildGrid() {
-  const s = sh(); let h = '<table class="grid" style="width:' + (42 + 96 * s.cols) + 'px"><colgroup><col style="width:42px">'; for (let c = 0; c < s.cols; c++) h += '<col style="width:96px">';
+  const s = sh(); let h = '<table class="grid" style="width:' + (42 + CW * s.cols) + 'px"><colgroup><col style="width:42px">'; for (let c = 0; c < s.cols; c++) h += '<col style="width:' + CW + 'px">';
   h += '</colgroup><thead><tr><th class="corner rh"></th>'; for (let c = 0; c < s.cols; c++) h += `<th data-ch="${c}">${CN(c)}</th>`;
   h += '</tr></thead><tbody>'; for (let r = 0; r < s.rows; r++) { h += `<tr><th class="rh" data-rh="${r}">${r + 1}</th>`; for (let c = 0; c < s.cols; c++) h += `<td data-r="${r}" data-c="${c}"><span></span></td>`; h += '</tr>'; }
   T.wrap.innerHTML = h + '</tbody></table>'; T.tb = T.wrap.querySelector('tbody'); paint();
@@ -71,35 +81,48 @@ const tdAt = (r, c) => T.tb && T.tb.rows[r] && T.tb.rows[r].cells[c + 1];
 function paint() {
   const s = sh(); if (!T.tb) return;
   for (let r = 0; r < s.rows; r++) { const row = T.tb.rows[r]; for (let c = 0; c < s.cols; c++) {
-    const td = row.cells[c + 1], cell = s.cells[K(r, c)]; if (td.firstChild.tagName !== 'SPAN') continue;
-    const d = display(s, r, c); if (td.firstChild.textContent !== d.t) td.firstChild.textContent = d.t;
-    td.classList.toggle('n', d.n); td.style.fontWeight = cell && cell.b ? '700' : ''; td.style.color = cell && cell.c || ''; td.style.background = cell && cell.bg || '';
+    const td = row.cells[c + 1], f = s.cells[K(r, c)] || {}, sp = td.firstChild; if (!sp || sp.tagName !== 'SPAN') continue;
+    const d = display(s, r, c); if (sp.textContent !== d.t) sp.textContent = d.t;
+    td.classList.toggle('n', d.n && !f.al); td.style.fontWeight = f.b ? '700' : ''; td.style.fontStyle = f.i ? 'italic' : ''; td.style.textDecoration = f.s ? 'line-through' : '';
+    td.style.textAlign = f.al === 'l' ? 'left' : f.al === 'c' ? 'center' : f.al === 'r' ? 'right' : ''; td.style.color = f.c || ''; td.style.background = f.bg || ''; td.style.fontSize = f.fs ? f.fs + 'px' : '';
+    td.style.boxShadow = f.bd ? 'inset 0 0 0 1px #94a3b8' : ''; sp.style.whiteSpace = f.wr ? 'normal' : ''; sp.style.lineHeight = f.wr ? '1.25' : ''; sp.style.padding = f.wr ? '4px 0' : '';
   } }
   paintSel();
 }
 function paintSel() {
-  if (!T.tb) return; $$('td.sel,td.cur', T.tb).forEach(x => x.classList.remove('sel', 'cur'));
-  const q = norm(); for (let r = q.r1; r <= q.r2; r++) for (let c = q.c1; c <= q.c2; c++) { const td = tdAt(r, c); td && td.classList.add('sel'); }
-  const cu = tdAt(T.cur.r, T.cur.c); if (cu) { cu.classList.add('cur'); }
-  const last = tdAt(q.r2, q.c2); if (last && !T.editing) last.appendChild(T.fh);
-  $('#sh-nm', T.el).textContent = (q.r1 === q.r2 && q.c1 === q.c2) ? CN(T.cur.c) + (T.cur.r + 1) : CN(q.c1) + (q.r1 + 1) + ':' + CN(q.c2) + (q.r2 + 1);
+  if (!T.tb) return; $$('td.sel,td.cur', T.tb).forEach(x => x.classList.remove('sel', 'cur')); [T.fh, T.hbr, T.htl].forEach(e => e && e.remove());
+  if (T.active) {
+    const q = norm(); for (let r = q.r1; r <= q.r2; r++) for (let c = q.c1; c <= q.c2; c++) { const td = tdAt(r, c); td && td.classList.add('sel'); }
+    const cu = tdAt(T.cur.r, T.cur.c); cu && cu.classList.add('cur');
+    if (!T.editing) { const last = tdAt(q.r2, q.c2), first = tdAt(q.r1, q.c1); if (T.fillMode) last && last.appendChild(T.fh); else { last && last.appendChild(T.hbr); first && first.appendChild(T.htl); } }
+  }
   showFx();
 }
-function showFx() { const c = sh().cells[K(T.cur.r, T.cur.c)]; const fx = $('#sh-fx', T.el); if (document.activeElement !== fx) fx.value = c ? c.v : ''; const b = $('#sh-b', T.el); b && b.classList.toggle('on', !!(c && c.b)); const nf = $('#sh-nf', T.el); if (nf) nf.value = c && c.nf || 'g'; }
+const alIcon = a => a === 'c' ? 'alignC' : a === 'r' ? 'alignR' : 'alignL';
+function showFx() {
+  if (!T.ed) return; const c = sh().cells[K(T.cur.r, T.cur.c)] || {}, fx = $('#sx-fx', T.ed);
+  if (document.activeElement !== fx) fx.value = c.v == null ? '' : c.v;
+  ['b', 'i', 's', 'wr', 'bd'].forEach(k => { const e = $('#sx-t-' + k, T.ed); e && e.classList.toggle('on', !!c[k]); });
+  $('#sx-al', T.ed).innerHTML = App.ico(alIcon(c.al)) + '<small>' + (c.al ? '' : '') + '</small>'; $('#sx-al', T.ed).classList.toggle('on', !!c.al);
+  $('#sx-tc i', T.ed).style.color = c.c || ''; $('#sx-bg i', T.ed).style.color = c.bg || '';
+  $('#sx-fm', T.ed).classList.toggle('on', T.fillMode);
+}
 function select(r, c, extend) {
-  const s = sh(); r = Math.max(0, Math.min(s.rows - 1, r)); c = Math.max(0, Math.min(s.cols - 1, c));
-  if (extend) { T.sel = { r1: T.sel.r1, c1: T.sel.c1, r2: r, c2: c }; } else { T.cur = { r, c }; T.sel = { r1: r, c1: c, r2: r, c2: c }; }
-  paintSel(); const td = tdAt(r, c); if (td) { const w = T.wrap, a = td.getBoundingClientRect(), b = w.getBoundingClientRect(); if (a.bottom > b.bottom - 10) w.scrollTop += a.bottom - b.bottom + 40; if (a.top < b.top + 32) w.scrollTop -= b.top + 40 - a.top; if (a.right > b.right - 10) w.scrollLeft += a.right - b.right + 40; if (a.left < b.left + 44) w.scrollLeft -= b.left + 50 - a.left; }
+  const s = sh(); r = Math.max(0, Math.min(s.rows - 1, r)); c = Math.max(0, Math.min(s.cols - 1, c)); const was = T.active; T.active = true;
+  if (extend) T.sel = { r1: T.sel.r1, c1: T.sel.c1, r2: r, c2: c }; else { T.cur = { r, c }; T.sel = { r1: r, c1: c, r2: r, c2: c }; }
+  paintSel(); if (!was) bars();
+  const td = tdAt(r, c); if (td) { const w = T.wrap, a = td.getBoundingClientRect(), b = w.getBoundingClientRect(); if (a.bottom > b.bottom - 6) w.scrollTop += a.bottom - b.bottom + 40; if (a.top < b.top + 30) w.scrollTop -= b.top + 40 - a.top; if (a.right > b.right - 6) w.scrollLeft += a.right - b.right + 40; if (a.left < b.left + 44) w.scrollLeft -= b.left + 50 - a.left; }
 }
 function startEdit(r, c, init) {
   if (T.editing) return; const td = tdAt(r, c); if (!td) return; const cell = sh().cells[K(r, c)];
-  T.editing = { r, c }; const inp = document.createElement('input'); inp.type = 'text'; inp.value = init !== undefined ? init : (cell ? cell.v : ''); inp.autocapitalize = 'off'; inp.autocomplete = 'off';
+  T.editing = { r, c }; paintSel(); const inp = document.createElement('input'); inp.type = 'text'; inp.value = init !== undefined ? init : (cell && cell.v != null ? cell.v : ''); inp.autocapitalize = 'off'; inp.autocomplete = 'off';
   td.firstChild.style.visibility = 'hidden'; td.appendChild(inp); inp.focus(); if (init === undefined) inp.select();
   let done = false; const fin = (commit, mv) => { if (done) return; done = true; T.editing = null; const v = inp.value; inp.remove(); td.firstChild.style.visibility = ''; if (commit) { snap(); setRaw(r, c, v); changed(); } if (mv) select(r + mv[0], c + mv[1]); else paintSel(); };
-  inp.oninput = () => { $('#sh-fx', T.el).value = inp.value; };
+  inp.oninput = () => { $('#sx-fx', T.ed).value = inp.value; };
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); fin(true, [e.shiftKey ? -1 : 1, 0]); } else if (e.key === 'Tab') { e.preventDefault(); fin(true, [0, e.shiftKey ? -1 : 1]); } else if (e.key === 'Escape') fin(false); e.stopPropagation(); };
   inp.onblur = () => fin(true);
 }
+
 
 /* ---------- structure ---------- */
 function remap(fnCell, fnRef) {
@@ -111,7 +134,7 @@ function insRow(at) { snap(); const s = sh(); remap((r, c) => [r >= at ? r + 1 :
 function insCol(at) { snap(); const s = sh(); remap((r, c) => [r, c >= at ? c + 1 : c], x => ({ ...x, c: x.c >= at ? x.c + 1 : x.c })); s.cols++; rebuild(); select(T.cur.r, at); }
 function delRows(a, b) { snap(); const s = sh(), n = b - a + 1; if (s.rows - n < 1) return App.toast('Min 1 row', true); remap((r, c) => r >= a && r <= b ? null : [r > b ? r - n : r, c], x => x.r >= a && x.r <= b ? null : { ...x, r: x.r > b ? x.r - n : x.r }); s.rows -= n; rebuild(); select(Math.min(a, s.rows - 1), T.cur.c); }
 function delCols(a, b) { snap(); const s = sh(), n = b - a + 1; if (s.cols - n < 1) return App.toast('Min 1 column', true); remap((r, c) => c >= a && c <= b ? null : [r, c > b ? c - n : c], x => x.c >= a && x.c <= b ? null : { ...x, c: x.c > b ? x.c - n : x.c }); s.cols -= n; rebuild(); select(T.cur.r, Math.min(a, s.cols - 1)); }
-function rebuild() { recalc(); buildGrid(); App.touch('sheet'); }
+function rebuild() { recalc(); buildGrid(); mark(); }
 
 /* ---------- fill ---------- */
 function fillRange(q, dir, n) {
@@ -150,7 +173,7 @@ async function importFile(f) {
       }
       sheets.push({ name: name.slice(0, 31), cells, rows: Math.max(100, mr + 30), cols: Math.max(26, mc + 2) });
     }
-    if (!sheets.length) throw new Error('Empty file'); snap(); T.book = { sheets, cur: 0 }; T.fileId = null; T.name = f.name.replace(/\.[^.]+$/, ''); renderTabs(); rebuild(); select(0, 0); if (big) App.toast(App.t('s_big'));
+    if (!sheets.length) throw new Error('Empty file'); await persist(); const doc = { id: App.uid(), name: f.name.replace(/\.[^.]+$/, '').slice(0, 60), book: { sheets, cur: 0 } }; openDoc(doc); T.docDirty = true; await persist(); if (big) App.toast(App.t('s_big'));
   } catch (e) { App.toast(App.t('err') + ': ' + e.message, true); } finally { App.busy(false); }
 }
 function toWs(s) {
@@ -204,83 +227,230 @@ function openChart() {
   App.modal({ title: App.t('s_chart'), body: box, buttons: [{ label: '\u2B07\uFE0F ' + App.t('s_pngs'), cls: 'ok', fn: () => cv.toBlob(b => App.download(b, 'chart.png')) }, { label: App.t('close'), cls: 'sec', fn: App.closeModal }] });
 }
 
-/* ---------- UI ---------- */
-function renderTabs() {
-  const box = $('#sh-tabs', T.el); box.innerHTML = '';
-  T.book.sheets.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.name; b.className = i === T.book.cur ? 'on' : ''; b.onclick = () => { if (i === T.book.cur) { const n = prompt(App.t('s_rename'), s.name); if (n && n.trim()) { s.name = n.trim().slice(0, 31); renderTabs(); App.touch('sheet'); } } else { T.book.cur = i; T.sel = { r1: 0, c1: 0, r2: 0, c2: 0 }; T.cur = { r: 0, c: 0 }; renderTabs(); buildGrid(); App.touch('sheet'); } }; box.appendChild(b); });
-  const add = document.createElement('button'); add.textContent = '+'; add.onclick = () => { T.book.sheets.push({ name: 'Sheet' + (T.book.sheets.length + 1), cells: {}, rows: 100, cols: 26 }); T.book.cur = T.book.sheets.length - 1; T.sel = { r1: 0, c1: 0, r2: 0, c2: 0 }; T.cur = { r: 0, c: 0 }; renderTabs(); buildGrid(); App.touch('sheet'); }; box.appendChild(add);
-  const del = document.createElement('button'); del.textContent = '\uD83D\uDDD1'; del.onclick = () => { if (T.book.sheets.length < 2) return; if (!confirm(App.t('s_delsheet'))) return; T.book.sheets.splice(T.book.cur, 1); T.book.cur = 0; renderTabs(); buildGrid(); App.touch('sheet'); }; box.appendChild(del);
+
+/* ---------- documents (autosave) ---------- */
+const hasData = () => T.book.sheets.some(s => Object.values(s.cells).some(c => c.v !== '' && c.v != null));
+async function persist() {
+  clearTimeout(saveT); if (!T.doc || !T.docDirty) return; T.docDirty = false; if (T.doc.isNew && !hasData()) return;
+  try { recalc(); const blob = buildXlsx(), book = JSON.parse(dump(T.book)); await App.DB.put('files', { id: T.doc.id, type: 'sheet', name: T.doc.name, ext: 'xlsx', mime: blob.type, blob, state: { book, name: T.doc.name }, size: blob.size, updated: Date.now() }); T.doc.isNew = false; }
+  catch (e) { console.warn('sheet save', e); }
 }
+function mark() { if (!T.doc) return; T.docDirty = true; clearTimeout(saveT); saveT = setTimeout(persist, 1200); }
+
+/* ---------- small helpers ---------- */
+const icon = n => App.ico(n);
+function menu(title, items) {
+  const b = document.createElement('div'); b.className = 'list';
+  items.filter(Boolean).forEach(it => { const x = document.createElement('button'); x.className = 'btn sec' + (it.red ? ' red' : ''); x.style.justifyContent = 'flex-start'; x.textContent = it.label; x.onclick = () => { App.closeModal(); setTimeout(it.fn, 200); }; b.appendChild(x); });
+  App.modal({ title, body: b });
+}
+const SWATCH = ['#000000', '#ffffff', '#ef4444', '#f97316', '#f59e0b', '#facc15', '#22c55e', '#10b981', '#06b6d4', '#3b82f6', '#6366f1', '#a855f7', '#ec4899', '#94a3b8', '#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8'];
+function pickColor(title, cb) {
+  const b = document.createElement('div');
+  b.innerHTML = '<div class="swatches">' + SWATCH.map(c => `<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('') + `</div><div class="row" style="margin-top:12px"><button class="btn sec grow" data-c="">${App.t('s_none')}</button><label class="btn sec grow" style="position:relative">${App.t('s_custom')}<input type="color" id="sx-cc" style="position:absolute;inset:0;opacity:0;width:100%;height:100%"></label></div>`;
+  b.onclick = e => { const x = e.target.closest('button[data-c]'); if (x) { App.closeModal(); cb(x.dataset.c); } };
+  App.modal({ title, body: b }); $('#sx-cc', b).onchange = e => { App.closeModal(); cb(e.target.value); };
+}
+function applyFmt(fn) { snap(); eachSel((r, c) => { fn(sh().cells[K(r, c)] ||= { v: '' }); }); changed(); }
+const toggle = k => { const cur = (sh().cells[K(T.cur.r, T.cur.c)] || {})[k]; applyFmt(c => { c[k] = cur ? 0 : 1; }); };
+
+/* ---------- editor ---------- */
+function bars() {
+  const ed = T.ed, act = T.active;
+  $('#sx-lf', ed).innerHTML = icon(act ? 'check' : 'arrowLeft'); $('#sx-lf', ed).classList.toggle('pill', act);
+  $('#sx-ins', ed).classList.toggle('hidden', !act); $('#sx-title', ed).style.visibility = act ? 'hidden' : 'visible';
+  $('#sx-tabs', ed).classList.toggle('hidden', act); $('#sx-edit', ed).classList.toggle('hidden', !act);
+}
+function renderTabs() {
+  const box = $('#sx-tabs', T.ed); box.innerHTML = `<button class="sxb" id="sx-all" aria-label="sheets">${icon('menu')}</button><div class="sxts" id="sx-ts"></div><button class="sxb sq" id="sx-addsh" aria-label="add sheet">${icon('plus')}</button>`;
+  const ts = $('#sx-ts', box); T.book.sheets.forEach((s, i) => { const b = document.createElement('button'); b.className = 'pillt' + (i === T.book.cur ? ' on' : ''); b.innerHTML = App.esc(s.name) + (i === T.book.cur ? icon('chevronDown') : ''); b.onclick = () => i === T.book.cur ? sheetMenu() : switchSheet(i); ts.appendChild(b); });
+  const on = $('.on', ts); on && on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  $('#sx-addsh', box).onclick = () => { snap(); T.book.sheets.push({ name: 'Sheet' + (T.book.sheets.length + 1), cells: {}, rows: 100, cols: 26 }); switchSheet(T.book.sheets.length - 1); };
+  $('#sx-all', box).onclick = () => menu(App.t('s_all'), T.book.sheets.map((s, i) => ({ label: (i === T.book.cur ? '\u2713 ' : '') + s.name, fn: () => switchSheet(i) })));
+}
+function switchSheet(i) { T.book.cur = i; T.sel = { r1: 0, c1: 0, r2: 0, c2: 0 }; T.cur = { r: 0, c: 0 }; T.active = false; renderTabs(); buildGrid(); bars(); mark(); }
+function sheetMenu() {
+  const s = sh(), i = T.book.cur, n = T.book.sheets.length;
+  menu(s.name, [
+    { label: App.t('s_rename'), fn: () => { const v = prompt(App.t('s_shn'), s.name); if (v && v.trim()) { snap(); s.name = v.trim().slice(0, 31); renderTabs(); mark(); } } },
+    { label: App.t('s_dup'), fn: () => { snap(); const c = JSON.parse(dump(s)); c.name = ('Copy of ' + s.name).slice(0, 31); T.book.sheets.splice(i + 1, 0, c); switchSheet(i + 1); } },
+    i > 0 && { label: App.t('s_ml'), fn: () => { snap(); [T.book.sheets[i - 1], T.book.sheets[i]] = [T.book.sheets[i], T.book.sheets[i - 1]]; T.book.cur = i - 1; renderTabs(); mark(); } },
+    i < n - 1 && { label: App.t('s_mr'), fn: () => { snap(); [T.book.sheets[i + 1], T.book.sheets[i]] = [T.book.sheets[i], T.book.sheets[i + 1]]; T.book.cur = i + 1; renderTabs(); mark(); } },
+    n > 1 && { label: App.t('s_del'), red: 1, fn: () => { if (!confirm(App.t('s_dsq'))) return; snap(); T.book.sheets.splice(i, 1); switchSheet(0); } },
+  ]);
+}
+function insertMenu() {
+  const q = norm();
+  menu('+', [
+    { label: App.t('s_ira'), fn: () => insRow(q.r1) }, { label: App.t('s_irb'), fn: () => insRow(q.r2 + 1) },
+    { label: App.t('s_ica'), fn: () => insCol(q.c1) }, { label: App.t('s_icb'), fn: () => insCol(q.c2 + 1) },
+    { label: App.t('s_dr'), fn: () => delRows(q.r1, q.r2) }, { label: App.t('s_dc'), fn: () => delCols(q.c1, q.c2) },
+    { label: App.t('s_fd'), fn: () => fillSel('d') }, { label: App.t('s_fr'), fn: () => fillSel('r') },
+    { label: App.t('s_chart'), fn: openChart }, { label: App.t('s_clear'), fn: () => { snap(); eachSel((r, c) => setRaw(r, c, '')); changed(); } },
+  ]);
+}
+function moreMenu() {
+  menu(T.doc.name, [
+    { label: App.t('s_rename'), fn: renameDoc }, { label: App.t('s_chart'), fn: openChart },
+    { label: App.t('s_dl'), fn: () => { persist(); App.download(buildXlsx(), T.doc.name + '.xlsx'); } }, { label: App.t('s_dlcsv'), fn: () => App.download(buildCsv(), T.doc.name + '.csv') },
+    { label: App.t('s_import'), fn: async () => { const [f] = await App.pick('.xlsx,.xls,.csv,.tsv,.ods'); if (f) importFile(f); } },
+    { label: App.t('s_del'), red: 1, fn: () => deleteDoc(T.doc.id, true) },
+  ]);
+}
+function renameDoc() { const v = prompt(App.t('s_ssn'), T.doc.name); if (v && v.trim()) { T.doc.name = v.trim().slice(0, 60); $('#sx-title', T.ed).textContent = T.doc.name; T.docDirty = true; mark(); } }
+async function deleteDoc(id, fromEditor) {
+  if (!confirm(App.t('s_dssq'))) return; await App.DB.del('files', id);
+  if (fromEditor) { T.doc = null; T.docDirty = false; App.closeLayer(); } else renderList();
+}
+function formatPanel() {
+  const c = sh().cells[K(T.cur.r, T.cur.c)] || {}, b = document.createElement('div');
+  const pills = (key, opts, cur) => `<div class="pills">${opts.map(([v, l]) => `<button class="btn sec${String(cur || '') === String(v) ? ' on' : ''}" data-k="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  b.innerHTML = `<h3>${App.t('s_nf')}</h3>${pills('nf', [['g', App.t('s_g')], ['2', App.t('s_2')], ['n', App.t('s_n')], ['c', App.t('s_c')], ['p', App.t('s_p')]], c.nf || 'g')}
+    <h3 style="margin-top:14px">${App.t('s_text')}</h3><div class="pills"><button class="btn sec" data-t="b"><b>B</b></button><button class="btn sec" data-t="i"><i>I</i></button><button class="btn sec" data-t="s"><s>S</s></button><button class="btn sec" data-t="wr">${icon('wrap')}</button><button class="btn sec" data-t="bd">${icon('grid4')}</button></div>
+    <h3 style="margin-top:14px">${App.t('s_fs')}</h3>${pills('fs', [['', 'Auto'], ['10', '10'], ['12', '12'], ['14', '14'], ['16', '16'], ['20', '20'], ['24', '24']], c.fs)}
+    <h3 style="margin-top:14px">${App.t('s_al')}</h3>${pills('al', [['', 'Auto'], ['l', icon('alignL')], ['c', icon('alignC')], ['r', icon('alignR')]], c.al)}
+    <div class="row" style="margin-top:14px"><button class="btn sec grow" data-p="c">${App.t('s_tc')}</button><button class="btn sec grow" data-p="bg">${App.t('s_bgc')}</button></div>`;
+  b.onclick = e => {
+    const x = e.target.closest('button'); if (!x) return;
+    if (x.dataset.k) { const k = x.dataset.k, v = x.dataset.v; applyFmt(cell => { if (k === 'fs') cell.fs = v ? +v : 0; else if (k === 'nf') cell.nf = v; else cell[k] = v; }); $$('[data-k="' + k + '"]', b).forEach(y => y.classList.toggle('on', y === x)); }
+    else if (x.dataset.t) { toggle(x.dataset.t); x.classList.toggle('on'); }
+    else if (x.dataset.p) { const k = x.dataset.p; App.closeModal(); setTimeout(() => pickColor(App.t(k === 'c' ? 's_tc' : 's_bgc'), v => applyFmt(cell => { cell[k] = v; })), 200); }
+  };
+  $$('[data-t]', b).forEach(y => y.classList.toggle('on', !!c[y.dataset.t]));
+  App.modal({ title: App.t('s_fmt'), body: b, buttons: [{ label: App.t('close'), cls: 'sec', fn: App.closeModal }] });
+}
+function drag(h, onMove) {
+  h.addEventListener('pointerdown', e => {
+    e.stopPropagation(); e.preventDefault();
+    const mv = ev => { const o = document.elementFromPoint(ev.clientX, ev.clientY), td = o && o.closest('td[data-r]'); if (td) onMove(+td.dataset.r, +td.dataset.c); };
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); paintSel(); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+}
+function buildEditor() {
+  const tb = (id, ico, cap) => `<button class="tbtn" id="${id}">${icon(ico)}${cap ? `<small>${cap}</small>` : ''}</button>`;
+  const ed = document.createElement('div'); ed.className = 'sx hidden';
+  ed.innerHTML = `
+  <div class="sxbar"><button class="sxb" id="sx-lf"></button><div class="sxtitle" id="sx-title"></div>
+    <button class="sxb" id="sx-un" aria-label="undo">${icon('undo')}</button><button class="sxb" id="sx-re" aria-label="redo">${icon('redo')}</button>
+    <button class="sxb hidden" id="sx-ins" aria-label="insert">${icon('plus')}</button><button class="sxb" id="sx-sv" aria-label="save">${icon('save')}</button><button class="sxb" id="sx-mo" aria-label="more">${icon('more')}</button></div>
+  <div class="sxwrap" id="sx-wrap"></div>
+  <div class="sxbot"><div class="sxtabs" id="sx-tabs"></div>
+    <div id="sx-edit" class="hidden"><div class="sxfx"><span class="fxi">fx</span><input type="text" id="sx-fx" autocomplete="off" autocapitalize="off" placeholder="${App.esc(App.t('s_enter'))}"></div>
+      <div class="sxtool"><div class="sxscroll">
+        <button class="tbtn" id="sx-t-b"><b>B</b></button><button class="tbtn" id="sx-t-i">${icon('italic')}</button><button class="tbtn" id="sx-t-s">${icon('strike')}</button>
+        <button class="tbtn" id="sx-tc"><b>A</b><i class="bar"></i></button><span class="sep"></span>
+        <button class="tbtn" id="sx-al">${icon('alignL')}</button><button class="tbtn" id="sx-t-wr">${icon('wrap')}</button><span class="sep"></span>
+        <button class="tbtn" id="sx-bg">${icon('bucket')}<i class="bar"></i></button><button class="tbtn" id="sx-t-bd">${icon('grid4')}</button><span class="sep"></span>
+        ${tb('sx-ar', 'rows', '+Row')}${tb('sx-ac', 'cols', '+Col')}${tb('sx-fm', 'fillh', App.t('s_dragfill'))}
+      </div><button class="sxfmt" id="sx-fmt" aria-label="format">${icon('type')}</button></div></div></div>`;
+  return ed;
+}
+function fitVV() { const v = window.visualViewport; if (!v || !T.open) return; T.ed.style.height = v.height + 'px'; T.ed.style.transform = `translateY(${v.offsetTop}px)`; }
+function openDoc(doc) { T.doc = doc; T.book = doc.book; T.undo = []; T.redo = []; T.active = false; T.sel = { r1: 0, c1: 0, r2: 0, c2: 0 }; T.cur = { r: 0, c: 0 }; recalc(); showEditor(); }
+function showEditor() {
+  if (!T.open) App.pushLayer(closeEditor); T.open = true; T.ed.classList.remove('hidden'); document.body.classList.add('sx-open'); $('#sx-title', T.ed).textContent = T.doc.name;
+  renderTabs(); buildGrid(); bars(); fitVV(); T.wrap.scrollTop = 0; T.wrap.scrollLeft = 0;
+}
+function closeEditor() { if (!T.open) return; T.open = false; T.active = false; T.editing = null; T.ed.classList.add('hidden'); T.ed.style.height = ''; T.ed.style.transform = ''; document.body.classList.remove('sx-open'); persist().then(renderList); }
+function newDoc() { openDoc({ id: App.uid(), name: App.t('s_title'), book: newBook(), isNew: true }); }
+
+/* ---------- list screen ---------- */
+function mini(book) {
+  book.sheets.forEach(x => x._c = null); const s = book.sheets[0]; let h = '<table class="mini">';
+  for (let r = 0; r < 8; r++) { h += '<tr>'; for (let c = 0; c < 6; c++) { const cell = s.cells[K(r, c)] || {}; let t = ''; try { t = display(s, r, c).t; } catch (e) { } h += `<td style="${cell.bg ? 'background:' + cell.bg + ';' : ''}${cell.c ? 'color:' + cell.c + ';' : ''}${cell.b ? 'font-weight:700' : ''}">${App.esc(t)}</td>`; } h += '</tr>'; }
+  return h + '</table>';
+}
+async function renderList() {
+  if (!T.el) return; const box = $('#sx-cards', T.el); const files = (await App.DB.all('files')).filter(f => f.type === 'sheet').sort((a, b) => b.updated - a.updated);
+  box.innerHTML = files.length ? '' : `<div class="empty" style="grid-column:1/-1;font-size:15px">${icon('table')}<br>${App.t('s_empty')}</div>`;
+  files.forEach(f => {
+    const d = document.createElement('div'); d.className = 'sxcard';
+    d.innerHTML = `<div class="sxh"><span class="sxi">${icon('table')}</span><b>${App.esc(f.name)}</b><button class="sxm" aria-label="menu">${icon('more')}</button></div><div class="mw">${f.state && f.state.book ? mini(f.state.book) : ''}</div>`;
+    const open = () => T.openFile(f);
+    d.onclick = e => { if (e.target.closest('.sxm')) { e.stopPropagation(); menu(f.name, [
+      { label: App.t('s_open'), fn: open },
+      { label: App.t('s_rename'), fn: async () => { const v = prompt(App.t('s_ssn'), f.name); if (v && v.trim()) { f.name = v.trim().slice(0, 60); if (f.state) f.state.name = f.name; await App.DB.put('files', f); renderList(); } } },
+      { label: App.t('s_dl'), fn: () => App.download(f.blob, f.name + '.xlsx') },
+      { label: App.t('s_del'), red: 1, fn: () => deleteDoc(f.id, false) }]); } else open(); };
+    box.appendChild(d);
+  });
+}
+
+/* ---------- mount ---------- */
 T.mount = function (el) {
   T.el = el;
-  el.innerHTML = `
-  <div class="fbar"><div class="nm panel" id="sh-nm" style="margin:0;padding:10px 4px">A1</div><input type="text" id="sh-fx" data-i18n-ph="s_fx" autocomplete="off" autocapitalize="off"></div>
-  <div class="tb">
-    <button class="btn sec" id="sh-un" title="Undo">&#8630;</button><button class="btn sec" id="sh-b"><b>B</b></button>
-    <input type="color" id="sh-tc" value="#dc2626" title="Text color"><input type="color" id="sh-bg" value="#fde68a" title="Fill color">
-    <select id="sh-nf"><option value="g" data-i18n="s_g"></option><option value="2" data-i18n="s_2"></option><option value="n" data-i18n="s_n"></option><option value="c" data-i18n="s_c"></option><option value="p" data-i18n="s_p"></option></select><span class="sep"></span>
-    <button class="btn sec" id="sh-ar" data-i18n="s_addr"></button><button class="btn sec" id="sh-dr" data-i18n="s_delr"></button><button class="btn sec" id="sh-ac" data-i18n="s_addc"></button><button class="btn sec" id="sh-dc" data-i18n="s_delc"></button><span class="sep"></span>
-    <button class="btn sec" id="sh-rm" data-i18n="s_range"></button><button class="btn sec" id="sh-fd">&#11015;&#65039;</button><button class="btn sec" id="sh-fr">&#10145;&#65039;</button><button class="btn sec" id="sh-ch">&#128202; <span data-i18n="s_chart"></span></button><span class="sep"></span>
-    <button class="btn sec" id="sh-im">&#128194; <span data-i18n="s_import"></span></button><button class="btn sec" id="sh-xx">xlsx</button><button class="btn sec" id="sh-xc">csv</button><button class="btn sec" id="sh-cl">&#128465;&#65039;</button></div>
-  <div class="sheetwrap" id="sh-wrap" tabindex="0"></div><div class="sheettabs" id="sh-tabs"></div>`;
-  const $e = s => $(s, el); T.wrap = $e('#sh-wrap');
-  T.fh = document.createElement('div'); T.fh.className = 'fillh';
-  $e('#sh-fx').onfocus = () => { }; $e('#sh-fx').onchange = e => { snap(); setRaw(T.cur.r, T.cur.c, e.target.value); changed(); };
-  $e('#sh-fx').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); select(T.cur.r + 1, T.cur.c); } };
-  $e('#sh-un').onclick = () => { const p = T.undo.pop(); if (!p) return; T.book = JSON.parse(p); T.cur = { r: Math.min(T.cur.r, sh().rows - 1), c: Math.min(T.cur.c, sh().cols - 1) }; T.sel = { r1: T.cur.r, c1: T.cur.c, r2: T.cur.r, c2: T.cur.c }; renderTabs(); rebuild(); };
-  $e('#sh-b').onclick = () => { snap(); const on = !(sh().cells[K(T.cur.r, T.cur.c)] || {}).b; eachSel((r, c) => { const k = K(r, c); const cell = sh().cells[k] ||= { v: '' }; cell.b = on ? 1 : 0; }); changed(); };
-  $e('#sh-tc').onchange = e => { snap(); eachSel((r, c) => { (sh().cells[K(r, c)] ||= { v: '' }).c = e.target.value; }); changed(); };
-  $e('#sh-bg').onchange = e => { snap(); eachSel((r, c) => { (sh().cells[K(r, c)] ||= { v: '' }).bg = e.target.value; }); changed(); };
-  $e('#sh-nf').onchange = e => { snap(); eachSel((r, c) => { (sh().cells[K(r, c)] ||= { v: '' }).nf = e.target.value; }); changed(); };
-  $e('#sh-ar').onclick = () => insRow(norm().r2 + 1); $e('#sh-ac').onclick = () => insCol(norm().c2 + 1);
-  $e('#sh-dr').onclick = () => { const q = norm(); delRows(q.r1, q.r2); }; $e('#sh-dc').onclick = () => { const q = norm(); delCols(q.c1, q.c2); };
-  $e('#sh-rm').onclick = e => { T.rangeMode = !T.rangeMode; e.currentTarget.classList.toggle('on', T.rangeMode); if (T.rangeMode) App.toast(App.t('s_rangeon')); };
-  $e('#sh-fd').onclick = () => fillSel('d'); $e('#sh-fr').onclick = () => fillSel('r'); $e('#sh-ch').onclick = openChart;
-  $e('#sh-im').onclick = async () => { const [f] = await App.pick('.xlsx,.xls,.csv,.tsv,.ods'); if (f) importFile(f); };
-  $e('#sh-xx').onclick = () => { App.download(buildXlsx(), (T.name || 'spreadsheet') + '.xlsx'); }; $e('#sh-xc').onclick = () => App.download(buildCsv(), (sh().name || 'sheet') + '.csv');
-  $e('#sh-cl').onclick = () => { snap(); eachSel((r, c) => setRaw(r, c, '')); changed(); };
+  el.innerHTML = `<div class="sxsort"><span>${icon('chevronDown')}</span><b data-i18n="s_sort"></b></div><div class="sxcards" id="sx-cards"></div>
+  <div class="sxfabw" id="sx-fabw"><div class="sxfabm hidden" id="sx-fabm"><button class="sxpill" id="sx-imp">${icon('fileText')}<span data-i18n="s_import"></span></button><button class="sxpill" id="sx-new">${icon('pencil')}<span data-i18n="s_new"></span></button></div><button class="sxfab" id="sx-fab" aria-label="new">${icon('plus')}</button></div>`;
+  T.ed = buildEditor(); document.body.appendChild(T.ed); T.wrap = $('#sx-wrap', T.ed);
+  T.fh = document.createElement('div'); T.fh.className = 'fillh'; T.hbr = document.createElement('div'); T.hbr.className = 'hnd br'; T.htl = document.createElement('div'); T.htl.className = 'hnd tl';
+  const fab = $('#sx-fab', el), fm = $('#sx-fabm', el), setFab = on => { fm.classList.toggle('hidden', !on); fab.innerHTML = icon(on ? 'x' : 'plus'); };
+  fab.onclick = () => setFab(fm.classList.contains('hidden')); $('#sx-new', el).onclick = () => { setFab(false); newDoc(); };
+  $('#sx-imp', el).onclick = async () => { setFab(false); const [f] = await App.pick('.xlsx,.xls,.csv,.tsv,.ods'); if (f) importFile(f); };
+  const $e = s => $(s, T.ed);
+  $e('#sx-lf').onclick = () => { if (T.active) { const fx = $e('#sx-fx'); if (document.activeElement === fx) fx.blur(); else { T.active = false; paintSel(); bars(); } } else App.closeLayer(); };
+  $e('#sx-un').onclick = () => { const p = T.undo.pop(); if (!p) return; T.redo.push(dump(T.book)); restore(p); };
+  $e('#sx-re').onclick = () => { const p = T.redo.pop(); if (!p) return; T.undo.push(dump(T.book)); restore(p); };
+  $e('#sx-ins').onclick = insertMenu; $e('#sx-mo').onclick = moreMenu; $e('#sx-title').onclick = renameDoc;
+  $e('#sx-sv').onclick = () => App.onSaveBtn();
+  $e('#sx-fx').onchange = e => { snap(); setRaw(T.cur.r, T.cur.c, e.target.value); changed(); };
+  $e('#sx-fx').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); select(T.cur.r + 1, T.cur.c); } };
+  $e('#sx-fx').onfocus = () => { setTimeout(() => { const td = tdAt(T.cur.r, T.cur.c); td && td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, 300); };
+  ['b', 'i', 's', 'wr', 'bd'].forEach(k => $e('#sx-t-' + k).onclick = () => toggle(k));
+  $e('#sx-tc').onclick = () => pickColor(App.t('s_tc'), v => applyFmt(c => { c.c = v; }));
+  $e('#sx-bg').onclick = () => pickColor(App.t('s_bgc'), v => applyFmt(c => { c.bg = v; }));
+  $e('#sx-al').onclick = () => { const a = (sh().cells[K(T.cur.r, T.cur.c)] || {}).al; const n = a === 'l' ? 'c' : a === 'c' ? 'r' : a === 'r' ? '' : 'l'; applyFmt(c => { c.al = n; }); };
+  $e('#sx-ar').onclick = () => insRow(norm().r2 + 1); $e('#sx-ac').onclick = () => insCol(norm().c2 + 1);
+  $e('#sx-fm').onclick = () => { T.fillMode = !T.fillMode; paintSel(); App.toast(T.fillMode ? App.t('s_dragfill') + ' ON' : 'OFF'); };
+  $e('#sx-fmt').onclick = formatPanel;
   /* grid events */
-  let pt = 'mouse', drag = false;
+  let pt = 'mouse', down = false;
   T.wrap.addEventListener('pointerdown', e => {
-    pt = e.pointerType; const td = e.target.closest('td[data-r]'); if (!td || e.target.closest('.fillh') || T.editing) return;
-    if (pt === 'mouse' && e.button === 0 && !e.shiftKey && !T.rangeMode) { drag = true; T.cur = { r: +td.dataset.r, c: +td.dataset.c }; T.sel = { r1: T.cur.r, c1: T.cur.c, r2: T.cur.r, c2: T.cur.c }; paintSel(); }
+    pt = e.pointerType; const td = e.target.closest('td[data-r]'); if (!td || e.target.closest('.fillh,.hnd') || T.editing) return;
+    if (pt === 'mouse' && e.button === 0 && !e.shiftKey) { down = true; T.active = true; T.cur = { r: +td.dataset.r, c: +td.dataset.c }; T.sel = { r1: T.cur.r, c1: T.cur.c, r2: T.cur.r, c2: T.cur.c }; paintSel(); bars(); }
   });
-  T.wrap.addEventListener('pointermove', e => { if (!drag) return; const o = document.elementFromPoint(e.clientX, e.clientY), td = o && o.closest('td[data-r]'); if (td) { T.sel.r2 = +td.dataset.r; T.sel.c2 = +td.dataset.c; paintSel(); } });
-  window.addEventListener('pointerup', () => { drag = false; });
+  T.wrap.addEventListener('pointermove', e => { if (!down) return; const o = document.elementFromPoint(e.clientX, e.clientY), td = o && o.closest('td[data-r]'); if (td) { T.sel.r2 = +td.dataset.r; T.sel.c2 = +td.dataset.c; paintSel(); } });
+  window.addEventListener('pointerup', () => { down = false; });
   T.wrap.addEventListener('click', e => {
-    const th = e.target.closest('th'); if (th) { if (th.dataset.ch !== undefined) { const c = +th.dataset.ch; T.cur = { r: 0, c }; T.sel = { r1: 0, c1: c, r2: sh().rows - 1, c2: c }; paintSel(); } else if (th.dataset.rh !== undefined) { const r = +th.dataset.rh; T.cur = { r, c: 0 }; T.sel = { r1: r, c1: 0, r2: r, c2: sh().cols - 1 }; paintSel(); } return; }
-    const td = e.target.closest('td[data-r]'); if (!td || T.editing) return; const r = +td.dataset.r, c = +td.dataset.c;
-    if (e.shiftKey || T.rangeMode) return select(r, c, true);
-    if (e.detail >= 2 || (pt !== 'mouse' && T.cur.r === r && T.cur.c === c && norm().r1 === norm().r2 && norm().c1 === norm().c2)) return startEdit(r, c);
-    const q = norm(); if (q.r1 === q.r2 && q.c1 === q.c2 && T.cur.r === r && T.cur.c === c) return; select(r, c);
+    const th = e.target.closest('th'); if (th) { T.active = true; if (th.dataset.ch !== undefined) { const c = +th.dataset.ch; T.cur = { r: 0, c }; T.sel = { r1: 0, c1: c, r2: sh().rows - 1, c2: c }; } else if (th.dataset.rh !== undefined) { const r = +th.dataset.rh; T.cur = { r, c: 0 }; T.sel = { r1: r, c1: 0, r2: r, c2: sh().cols - 1 }; } paintSel(); bars(); return; }
+    const td = e.target.closest('td[data-r]'); if (!td || T.editing) return; const r = +td.dataset.r, c = +td.dataset.c, q = norm(), single = q.r1 === q.r2 && q.c1 === q.c2, same = T.active && single && T.cur.r === r && T.cur.c === c;
+    if (e.shiftKey) return select(r, c, true);
+    if (same) { if (pt === 'mouse') return startEdit(r, c); return $e('#sx-fx').focus(); }
+    select(r, c);
   });
-  /* fill handle drag */
+  drag(T.hbr, (r, c) => { const q = norm(); T.sel = { r1: q.r1, c1: q.c1, r2: r, c2: c }; paintSel(); });
+  drag(T.htl, (r, c) => { const q = norm(); T.sel = { r1: r, c1: c, r2: q.r2, c2: q.c2 }; paintSel(); });
+  /* fill handle (drag fill mode) */
   let fill = null;
-  T.fh.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); T.fh.setPointerCapture(e.pointerId); fill = { q: norm(), ext: null }; });
-  T.fh.addEventListener('pointermove', e => {
+  const fmv = e => {
     if (!fill) return; $$('td.fillp', T.tb).forEach(x => x.classList.remove('fillp')); const o = document.elementFromPoint(e.clientX, e.clientY), td = o && o.closest('td[data-r]'); if (!td) return;
     const tr = +td.dataset.r, tc = +td.dataset.c, q = fill.q, dr = tr > q.r2 ? tr - q.r2 : tr < q.r1 ? tr - q.r1 : 0, dc = tc > q.c2 ? tc - q.c2 : tc < q.c1 ? tc - q.c1 : 0;
     if (!dr && !dc) { fill.ext = null; return; }
     if (Math.abs(dr) >= Math.abs(dc)) { fill.ext = { dir: dr > 0 ? 'd' : 'u', n: Math.abs(dr) }; const a = dr > 0 ? q.r2 + 1 : tr, b = dr > 0 ? tr : q.r1 - 1; for (let r = a; r <= b; r++) for (let c = q.c1; c <= q.c2; c++) { const t = tdAt(r, c); t && t.classList.add('fillp'); } }
     else { fill.ext = { dir: dc > 0 ? 'r' : 'l', n: Math.abs(dc) }; const a = dc > 0 ? q.c2 + 1 : tc, b = dc > 0 ? tc : q.c1 - 1; for (let c = a; c <= b; c++) for (let r = q.r1; r <= q.r2; r++) { const t = tdAt(r, c); t && t.classList.add('fillp'); } }
-  });
-  const fe = () => { if (!fill) return; $$('td.fillp', T.tb).forEach(x => x.classList.remove('fillp')); const f = fill; fill = null; if (!f.ext) return; snap(); fillRange(f.q, f.ext.dir, f.ext.n); const q = f.q, n = f.ext.n; T.sel = { r1: f.ext.dir === 'u' ? q.r1 - n : q.r1, r2: f.ext.dir === 'd' ? q.r2 + n : q.r2, c1: f.ext.dir === 'l' ? q.c1 - n : q.c1, c2: f.ext.dir === 'r' ? q.c2 + n : q.c2 }; changed(); };
-  T.fh.addEventListener('pointerup', fe); T.fh.addEventListener('pointercancel', fe);
+  };
+  const fend = () => { window.removeEventListener('pointermove', fmv); window.removeEventListener('pointerup', fend); window.removeEventListener('pointercancel', fend); if (!fill) return; $$('td.fillp', T.tb).forEach(x => x.classList.remove('fillp')); const f = fill; fill = null; if (!f.ext) return; snap(); fillRange(f.q, f.ext.dir, f.ext.n); const q = f.q, n = f.ext.n; T.sel = { r1: f.ext.dir === 'u' ? q.r1 - n : q.r1, r2: f.ext.dir === 'd' ? q.r2 + n : q.r2, c1: f.ext.dir === 'l' ? q.c1 - n : q.c1, c2: f.ext.dir === 'r' ? q.c2 + n : q.c2 }; changed(); };
+  T.fh.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); fill = { q: norm(), ext: null }; window.addEventListener('pointermove', fmv); window.addEventListener('pointerup', fend); window.addEventListener('pointercancel', fend); });
   document.addEventListener('keydown', e => {
-    if (App.cur !== 'sheet' || T.editing || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || !$('#modal').classList.contains('hidden')) return;
+    if (!T.open || !T.active || T.editing || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || !$('#modal').classList.contains('hidden')) return;
     const { r, c } = T.cur, ex = e.shiftKey, k = e.key;
     if (k === 'ArrowDown') select(r + 1, c, ex), e.preventDefault(); else if (k === 'ArrowUp') select(r - 1, c, ex), e.preventDefault(); else if (k === 'ArrowLeft') select(r, c - 1, ex), e.preventDefault(); else if (k === 'ArrowRight' || k === 'Tab') select(r, c + 1, ex), e.preventDefault();
     else if (k === 'Enter' || k === 'F2') { startEdit(r, c); e.preventDefault(); } else if (k === 'Delete' || k === 'Backspace') { snap(); eachSel((rr, cc) => setRaw(rr, cc, '')); changed(); e.preventDefault(); }
     else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { startEdit(r, c, k); e.preventDefault(); }
   });
-  renderTabs(); buildGrid(); select(0, 0);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', fitVV); visualViewport.addEventListener('scroll', fitVV); }
+  window.addEventListener('pagehide', persist); document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
+  renderList();
 };
-T.hasContent = () => T.book.sheets.some(s => Object.keys(s.cells).length > 0);
-T.exportFile = async function () { recalc(); return { id: T.fileId ||= App.uid(), name: T.name || 'spreadsheet', ext: 'xlsx', blob: buildXlsx(), state: { book: T.book, name: T.name } }; };
-T.getState = () => ({ book: T.book, name: T.name, fileId: T.fileId, sel: T.cur });
-T.setState = function (s) { if (!s.book) return; T.book = s.book; T.name = s.name || ''; T.fileId = s.fileId || null; T.undo = []; recalc(); if (T.wrap) { renderTabs(); buildGrid(); select(0, 0); } };
-T.openFile = async function (r) { if (r.state && r.state.book) { T.setState({ ...r.state, fileId: r.id }); T.name = r.name; } else { const f = new File([r.blob], r.name + '.' + r.ext); await importFile(f); } };
-T.onShow = () => { if (T.wrap) paint(); };
-T.onLang = () => { };
+function restore(json) { T.book = JSON.parse(json); T.doc.book = T.book; T.cur = { r: Math.min(T.cur.r, sh().rows - 1), c: Math.min(T.cur.c, sh().cols - 1) }; T.sel = { r1: T.cur.r, c1: T.cur.c, r2: T.cur.r, c2: T.cur.c }; recalc(); renderTabs(); buildGrid(); bars(); mark(); }
+T.hasContent = () => T.open && !!T.doc && hasData();
+T.exportFile = async function () { recalc(); await persist(); return { id: T.doc.id, name: T.doc.name, ext: 'xlsx', blob: buildXlsx(), state: { book: JSON.parse(dump(T.book)), name: T.doc.name } }; };
+T.getState = () => null;
+T.openFile = async function (r) {
+  if (r.state && r.state.book) { openDoc({ id: r.id, name: r.name, book: JSON.parse(dump(r.state.book)) }); }
+  else await importFile(new File([r.blob], r.name + '.' + r.ext));
+};
+T.onShow = () => { renderList(); };
+T.onLang = () => { renderList(); };
 App.reg('sheet', T);
 })();
