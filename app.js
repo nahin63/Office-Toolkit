@@ -167,21 +167,30 @@ const App = {
   },
 
   /* ---------- tools / routing ---------- */
+  mounting: {},
+  /* mounts a tool once; safe to call many times (also used by the background preloader) */
   async ensure(id) {
     const tool = App.tools[id]; if (!tool) return null;
-    if (!App.mounted[id]) {
-      App.busy(true);
-      try {
-        await App.load(tool.libs);
-        const el = $('#view-' + id); await tool.mount(el);
-        const vm = VIEW_META[id]; if (vm) el.insertAdjacentHTML('afterbegin', `<div class="thead"><span class="ti">${svg(vm[0])}</span><h2 data-i18n="${vm[1]}"></h2></div>`);
-        el.insertAdjacentHTML('beforeend', '<div class="foot" data-i18n="by"></div>'); App.i18n(el);
-        const d = await App.DB.get('drafts', id).catch(() => null);
-        if (d && d.state && tool.setState) { try { await tool.setState(d.state); } catch (e) { console.warn('draft restore failed', e); } }
-        App.mounted[id] = true;
-      } finally { App.busy(false); }
-    }
-    return tool;
+    if (App.mounted[id]) return tool;
+    if (!App.mounting[id]) App.mounting[id] = (async () => {
+      await App.load(tool.libs);
+      const el = $('#view-' + id); await tool.mount(el);
+      const vm = VIEW_META[id]; if (vm) el.insertAdjacentHTML('afterbegin', `<div class="thead"><span class="ti">${svg(vm[0])}</span><h2 data-i18n="${vm[1]}"></h2></div>`);
+      el.insertAdjacentHTML('beforeend', '<div class="foot" data-i18n="by"></div>'); App.i18n(el);
+      const d = await App.DB.get('drafts', id).catch(() => null);
+      if (d && d.state && tool.setState) { try { await tool.setState(d.state); } catch (e) { console.warn('draft restore failed', e); } }
+      App.mounted[id] = true;
+    })().finally(() => { delete App.mounting[id]; });
+    await App.mounting[id]; return tool;
+  },
+  prog(on) { const p = $('#topprog'); if (p) p.classList.toggle('on', on); },
+  /* warm up every tool in the background so switching sections is instant */
+  preload() {
+    if (navigator.connection && navigator.connection.saveData) return;
+    const ids = ['image', 'pdf', 'doc', 'sheet', 'slides', 'files']; let i = 0;
+    const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 120));
+    const step = () => { if (i >= ids.length) return; const id = ids[i++]; App.ensure(id).catch(() => { }).finally(() => setTimeout(() => idle(step), 250)); };
+    setTimeout(() => idle(step), 1200);
   },
   showMissing() {
     const b = document.createElement('div'); b.innerHTML = `<p>${App.t('miss_b')}</p><pre style="white-space:pre-wrap;background:rgba(0,0,0,.3);padding:10px;border-radius:10px;font-size:13px">${App.missing.map(App.esc).join('\n') || '-'}</pre><p>${App.t('miss_h')}</p>`;
@@ -190,7 +199,9 @@ const App = {
   async go(id, noPush) {
     if (id !== 'home' && !App.tools[id]) { App.toast(App.t('miss_t') + ': tools/' + id + '.js', true); App.showMissing(); return; }
     if (id === App.cur && !noPush && !App.layers.length) return;
-    try { await App.ensure(id); } catch (e) { App.toast(App.t('err') + ': ' + e.message, true); return; }
+    let pt = null; if (!App.mounted[id]) pt = setTimeout(() => App.prog(true), 120);
+    try { await App.ensure(id); } catch (e) { clearTimeout(pt); App.prog(false); App.toast(App.t('err') + ': ' + e.message, true); return; }
+    clearTimeout(pt); App.prog(false);
     while (App.layers.length && !noPush) { const f = App.layers.pop(); try { f(); } catch (e) { } }
     App.cur = id; document.body.dataset.view = id;
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
@@ -289,7 +300,7 @@ const App = {
     btns.forEach(b => b.onclick = App.install);
     if ('serviceWorker' in navigator && !window.OT_REVIEW) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
     const h = location.hash.slice(1); App.hs('replaceState', { v: 'home', l: 0 }, '#home');
-    await App.go('home', true); App.renderRecent(); if (App.missing.length) App.showMissing(); else if (App.tools[h]) App.go(h);
+    await App.go('home', true); App.renderRecent(); if (App.missing.length) App.showMissing(); else if (App.tools[h]) App.go(h); App.preload();
   },
 };
 

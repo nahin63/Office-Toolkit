@@ -1,5 +1,5 @@
 /* Office Toolkit service worker - Developed by Nahin */
-const VERSION = 'office-toolkit-v10';
+const VERSION = 'office-toolkit-v11';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'tools/formula.js', 'tools/image.js', 'tools/pdf.js', 'tools/doc.js', 'tools/sheet.js', 'tools/slides.js', 'tools/files.js',
   'libs/jspdf.umd.min.js', 'libs/pdf-lib.min.js', 'libs/mammoth.browser.min.js', 'libs/docx.umd.js', 'libs/pdf.min.js', 'libs/pdf.worker.min.js', 'libs/xlsx.full.min.js', 'libs/pptxgen.bundle.js', 'libs/jszip.min.js',
