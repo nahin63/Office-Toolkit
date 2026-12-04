@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#070b1f">
+<meta name="theme-color" content="#DDCAAF">
 <meta name="author" content="Nahin">
 <meta name="description" content="Office Toolkit - Image Resizer, PDF Maker, Document Editor, Spreadsheet and Slides. Offline PWA. Developed by Nahin.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,20 +34,13 @@
 
 <main id="main">
   <section id="view-home" class="view active">
-    <div class="herop">
-      <div class="hero">
-        <div class="pillbadge"><span data-ico="shield"></span><span data-i18n="badge">Works 100% offline · Zero login · Local storage</span></div>
-        <h1><span data-i18n="h1a">Your pocket office,</span> <em data-i18n="h1b">ready offline.</em></h1>
-        <p data-i18n="homeSub">Resize photos, build PDFs, edit documents, and crunch spreadsheets directly on your device with local auto-save.</p>
-      </div>
-      <div class="herobtns"><button id="heroInstall" class="btn big"><span data-ico="download"></span><span data-i18n="installApp">Install App</span></button><button class="chip big" data-go="files"><span data-ico="folder"></span><span><span data-i18n="t_files">My Files</span> (<span id="fileCount">0</span>)</span></button></div>
-    </div>
+    <div class="hero"><h1><span data-i18n="h1a">Your pocket office,</span> <em data-i18n="h1b">ready offline.</em></h1></div>
     <div class="fcards">
-      <button class="fcard" data-go="image" style="--c:#2563eb"><div class="ftop"><span class="ico" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)" data-ico="image"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_image">Image Resizer</h3><p data-i18n="d_image">Batch resize, passport presets, JPG/PNG/WebP compression & live preview.</p><div class="tags">JPG · PNG · WebP</div></button>
-      <button class="fcard" data-go="pdf" style="--c:#ec4899"><div class="ftop"><span class="ico" style="background:linear-gradient(135deg,#e11d48,#ec4899)" data-ico="layers"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_pdf">PDF Maker</h3><p data-i18n="d_pdf">Images or text to PDF, reorder & rotate pages, merge & split PDFs.</p><div class="tags">A4 · Letter · Merge · Split</div></button>
-      <button class="fcard" data-go="doc" style="--c:#06b6d4"><div class="ftop"><span class="ico" style="background:linear-gradient(135deg,#0891b2,#22d3ee)" data-ico="fileText"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_doc">Document Reader & Editor</h3><p data-i18n="d_doc">Read .docx, .pdf, .md, .txt and edit rich text with .docx/.pdf export.</p><div class="tags">docx · pdf · md · txt</div></button>
-      <button class="fcard" data-go="sheet" style="--c:#10b981"><div class="ftop"><span class="ico" style="background:linear-gradient(135deg,#059669,#34d399)" data-ico="table"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_sheet">Spreadsheet</h3><p data-i18n="d_sheet">Formulas (SUM, IF, AVERAGE), multi-sheet tabs, .xlsx/.csv & charts.</p><div class="tags">.xlsx · .csv · Formulas · Charts</div></button>
-      <button class="fcard" data-go="slides" style="--c:#f59e0b"><div class="ftop"><span class="ico" style="background:linear-gradient(135deg,#ea580c,#f59e0b)" data-ico="present"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_slides">Presentation Maker</h3><p data-i18n="d_slides">Build slide decks with themes, transitions & animations, present fullscreen, export .pptx.</p><div class="tags">.pptx · Transitions · Fullscreen</div></button>
+      <button class="fcard" data-go="image" style="--c:#0e7c7b"><div class="ftop"><span class="ico" data-ico="image"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_image">Image Resizer</h3><p data-i18n="d_image">Batch resize, passport presets, JPG/PNG/WebP compression & live preview.</p><div class="tags">JPG · PNG · WebP</div></button>
+      <button class="fcard" data-go="pdf" style="--c:#b4262b"><div class="ftop"><span class="ico" data-ico="layers"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_pdf">PDF Maker</h3><p data-i18n="d_pdf">Images or text to PDF, reorder & rotate pages, merge & split PDFs.</p><div class="tags">A4 · Letter · Merge · Split</div></button>
+      <button class="fcard" data-go="doc" style="--c:#2b579a"><div class="ftop"><span class="ico" data-ico="fileText"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_doc">Document Reader & Editor</h3><p data-i18n="d_doc">Read .docx, .pdf, .md, .txt and edit rich text with .docx/.pdf export.</p><div class="tags">docx · pdf · md · txt</div></button>
+      <button class="fcard" data-go="sheet" style="--c:#217346"><div class="ftop"><span class="ico" data-ico="table"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_sheet">Spreadsheet</h3><p data-i18n="d_sheet">Formulas (SUM, IF, AVERAGE), multi-sheet tabs, .xlsx/.csv & charts.</p><div class="tags">.xlsx · .csv · Formulas · Charts</div></button>
+      <button class="fcard" data-go="slides" style="--c:#c43e1c"><div class="ftop"><span class="ico" data-ico="present"></span><span class="arr" data-ico="arrowRight"></span></div><h3 data-i18n="t_slides">Presentation Maker</h3><p data-i18n="d_slides">Build slide decks with themes, transitions & animations, present fullscreen, export .pptx.</p><div class="tags">.pptx · Transitions · Fullscreen</div></button>
     </div>
     <div class="panel recent"><h3 data-i18n="recent">Recent Saved Work</h3><div id="recent" class="list"></div></div>
     <div class="foot" data-i18n="by">Developed by Nahin</div>
@@ -86,6 +79,5 @@
 <script src="tools/slides.js" onerror="App.missing.push(this.getAttribute('src'))"></script>
 <script src="tools/files.js" onerror="App.missing.push(this.getAttribute('src'))"></script>
 <script>App.start();</script>
-
 </body>
 </html>

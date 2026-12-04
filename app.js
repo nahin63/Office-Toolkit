@@ -35,15 +35,29 @@ const ICONS = {
   rows: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/>', cols: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/>',
   type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
   fillh: '<rect x="4" y="4" width="12" height="12" rx="2"/><rect x="13" y="13" width="7" height="7" rx="1" fill="currentColor"/>',
+  list: '<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>',
+  listOrdered: '<line x1="10" x2="21" y1="6" y2="6"/><line x1="10" x2="21" y1="12" y2="12"/><line x1="10" x2="21" y1="18" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+  underline: '<path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/>', bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
+  justify: '<line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  arrowUp: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', arrowDown: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  filePlus: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="M9 15h6"/>',
+  imagePlus: '<path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/>',
+  layout: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
 };
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const VIEW_META = { image: ['image', 't_image'], pdf: ['layers', 't_pdf'], doc: ['fileText', 't_doc'], sheet: ['table', 't_sheet'], slides: ['present', 't_slides'], files: ['folder', 't_files'] };
 
+const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } } };
 const App = {
   ico: svg, layers: [], missing: [],
   tools: {}, mounted: {}, cur: 'home', dict: { en: {}, bn: {} }, libs: {}, deferred: null,
-  lang: localStorage.getItem('ot_lang') || 'en',
+  lang: LS.get('ot_lang') || 'en',
   esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
   uid: () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
   fmtSize(b) { b = b || 0; return b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(2) + ' MB'; },
@@ -73,12 +87,13 @@ const App = {
   hideModal() { $('#modal').classList.add('hidden'); $('#modalBody').innerHTML = ''; },
   closeModal() { if (!$('#modal').classList.contains('hidden')) App.closeLayer(); },
   /* back-button support: every modal / fullscreen layer owns one history entry */
-  pushLayer(close) { App.layers.push(close); history.pushState({ v: App.cur, l: App.layers.length }, '', '#' + App.cur); App.updateBack(); },
-  closeLayer() { if (App.layers.length) history.back(); },
+  hs(m, st, url) { try { history[m](st, '', url); App.hsOk = true; return true; } catch (e) { try { history[m](st, ''); App.hsOk = true; return true; } catch (e2) { App.hsOk = false; return false; } } },
+  pushLayer(close) { App.layers.push(close); App.hs('pushState', { v: App.cur, l: App.layers.length }, '#' + App.cur); App.updateBack(); },
+  closeLayer() { if (!App.layers.length) return; if (App.hsOk !== false) history.back(); else { const f = App.layers.pop(); try { f(); } catch (e) { } App.updateBack(); } },
   updateBack() { $('#backBtn').classList.toggle('hidden', App.cur === 'home' && !App.layers.length); },
   async renderRecent() {
     try {
-      const files = (await App.DB.all('files')).sort((a, b) => b.updated - a.updated); $('#fileCount').textContent = files.length;
+      const files = (await App.DB.all('files')).sort((a, b) => b.updated - a.updated); const fc = $('#fileCount'); if (fc) fc.textContent = files.length;
       const box = $('#recent'); box.innerHTML = files.length ? '' : '<p class="muted">' + App.t('noRecent') + '</p>';
       const ic = { image: 'image', pdf: 'layers', doc: 'fileText', sheet: 'table', slides: 'present' };
       files.slice(0, 4).forEach(f => { const d = document.createElement('div'); d.className = 'item'; d.style.cursor = 'pointer'; d.innerHTML = `<div class="ftype">${svg(ic[f.type] || 'fileText')}</div><div class="meta"><b>${App.esc(f.name)}.${App.esc(f.ext)}</b><span class="stat">${App.fmtSize(f.size)} · ${new Date(f.updated).toLocaleDateString()}</span></div>${svg('arrowRight')}`; d.onclick = async () => { await App.go(f.type); await App.tools[f.type].openFile(f); }; box.appendChild(d); });
@@ -103,13 +118,13 @@ const App = {
   /* ---------- lazy library loader ---------- */
   load(list) {
     return Promise.all((list || []).map(src => App.libs[src] ||= new Promise((res, rej) => {
-      const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete App.libs[src]; rej(new Error('Could not load ' + src)); };
+      const s = document.createElement('script'); s.src = (window.OT_CDN && OT_CDN[src]) || src; s.onload = res; s.onerror = () => { delete App.libs[src]; if (window.OT_REVIEW) { console.warn('lib not loaded', src); res(); } else rej(new Error('Could not load ' + src)); };
       document.head.appendChild(s);
     })));
   },
   async pdfjs() {
     await App.load(['libs/pdf.min.js']);
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'libs/pdf.worker.min.js'; return pdfjsLib;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = (window.OT_CDN && OT_CDN['libs/pdf.worker.min.js']) || 'libs/pdf.worker.min.js'; return pdfjsLib;
   },
   /* render every page of a PDF (ArrayBuffer) as canvases into container */
   async renderPdf(buf, container, opt = {}) {
@@ -128,12 +143,15 @@ const App = {
 
   /* ---------- IndexedDB ---------- */
   DB: {
-    db: null,
+    db: null, mem: null,
     open() {
-      return new Promise((res, rej) => {
-        const r = indexedDB.open('office-toolkit', 1);
-        r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('files', { keyPath: 'id' }); d.createObjectStore('drafts', { keyPath: 'key' }); };
-        r.onsuccess = () => { App.DB.db = r.result; res(); }; r.onerror = () => rej(r.error);
+      return new Promise(res => {
+        const fb = () => { App.DB.mem = { files: new Map(), drafts: new Map() }; res(); };
+        try {
+          const r = indexedDB.open('office-toolkit', 1);
+          r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('files', { keyPath: 'id' }); d.createObjectStore('drafts', { keyPath: 'key' }); };
+          r.onsuccess = () => { App.DB.db = r.result; res(); }; r.onerror = fb; r.onblocked = fb;
+        } catch (e) { fb(); }
       });
     },
     tx(store, mode, fn) {
@@ -142,10 +160,10 @@ const App = {
         t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
       });
     },
-    put: (s, v) => App.DB.tx(s, 'readwrite', o => o.put(v)),
-    get: (s, k) => App.DB.tx(s, 'readonly', o => o.get(k)),
-    all: s => App.DB.tx(s, 'readonly', o => o.getAll()),
-    del: (s, k) => App.DB.tx(s, 'readwrite', o => o.delete(k)),
+    put: (s, v) => App.DB.mem ? (App.DB.mem[s].set(v.id ?? v.key, v), Promise.resolve()) : App.DB.tx(s, 'readwrite', o => o.put(v)),
+    get: (s, k) => App.DB.mem ? Promise.resolve(App.DB.mem[s].get(k)) : App.DB.tx(s, 'readonly', o => o.get(k)),
+    all: s => App.DB.mem ? Promise.resolve([...App.DB.mem[s].values()]) : App.DB.tx(s, 'readonly', o => o.getAll()),
+    del: (s, k) => App.DB.mem ? (App.DB.mem[s].delete(k), Promise.resolve()) : App.DB.tx(s, 'readwrite', o => o.delete(k)),
   },
 
   /* ---------- tools / routing ---------- */
@@ -174,10 +192,10 @@ const App = {
     if (id === App.cur && !noPush && !App.layers.length) return;
     try { await App.ensure(id); } catch (e) { App.toast(App.t('err') + ': ' + e.message, true); return; }
     while (App.layers.length && !noPush) { const f = App.layers.pop(); try { f(); } catch (e) { } }
-    App.cur = id;
+    App.cur = id; document.body.dataset.view = id;
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
     $$('.bottomnav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
-    if (!noPush) history.pushState({ v: id, l: 0 }, '', '#' + id);
+    if (!noPush) App.hs('pushState', { v: id, l: 0 }, '#' + id);
     App.updateBack(); if (id === 'home') App.renderRecent();
     const t = App.tools[id]; if (t && t.onShow) t.onShow();
     $('#view-' + id).scrollTop = 0;
@@ -211,12 +229,12 @@ const App = {
       if (App.tools[id] && id !== 'files') {
         if (!App.mounted[id] || !App.tools[id].hasContent()) { const m = App.tools[id].emptyMsg; return App.toast(App.t(m || 'nothing'), !m); }
         App.busy(true, App.t('saving'));
-        const n = await App.save(id); App.toast('\u2705 ' + App.t('saved') + (n > 1 ? ' (' + n + ')' : ''));
+        const n = await App.save(id); App.toast(App.t('saved') + (n > 1 ? ' (' + n + ')' : ''));
       } else {
         App.busy(true, App.t('saving')); let n = 0;
         for (const k in App.mounted) if (k !== 'files') n += await App.save(k, { download: false });
         if (!n) return App.toast(App.t('nothing'), true);
-        App.toast('\u2705 ' + App.t('savedAll') + ' (' + n + ')');
+        App.toast(App.t('savedAll') + ' (' + n + ')');
       }
     } catch (e) { console.error(e); App.toast(App.t('err') + ': ' + e.message, true); }
     finally { App.busy(false); }
@@ -224,10 +242,10 @@ const App = {
 
   /* ---------- start ---------- */
   setLang(l) {
-    App.lang = l; localStorage.setItem('ot_lang', l); document.documentElement.lang = l === 'bn' ? 'bn' : 'en';
+    App.lang = l; LS.set('ot_lang', l); document.documentElement.lang = l === 'bn' ? 'bn' : 'en';
     $('#langTxt').textContent = l === 'bn' ? 'English' : 'বাংলা'; App.i18n(); App.renderRecent(); for (const id in App.mounted) { const t = App.tools[id]; t.onLang && t.onLang(); }
   },
-  setTheme(m) { document.documentElement.dataset.theme = m; localStorage.setItem('ot_theme', m); $('#themeBtn').innerHTML = svg(m === 'dark' ? 'sun' : 'moon'); $('meta[name=theme-color]').content = m === 'dark' ? '#070b1f' : '#ffffff'; },
+  setTheme(m) { document.documentElement.dataset.theme = m; LS.set('ot_theme', m); $('#themeBtn').innerHTML = svg(m === 'dark' ? 'sun' : 'moon'); $('meta[name=theme-color]').content = m === 'dark' ? '#24497C' : '#DDCAAF'; },
   async install() {
     if (App.standalone) return App.toast(App.t('installed'));
     if (App.deferred) { const d = App.deferred; App.deferred = null; try { await d.prompt(); const r = await d.userChoice; if (r.outcome === 'accepted') App.toast(App.t('installing')); else App.deferred = d; } catch (e) { App.deferred = d; App.installGuide(); } return; }
@@ -242,12 +260,12 @@ const App = {
   },
   async start() {
     $$('[data-ico]').forEach(e => e.innerHTML = svg(e.dataset.ico));
-    App.setTheme(localStorage.getItem('ot_theme') || 'dark');
+    App.setTheme(LS.get('ot_theme') || 'light');
     try { await App.DB.open(); } catch (e) { App.toast('Storage unavailable: ' + e.message, true); }
     App.setLang(App.lang);
     $$('[data-go]').forEach(b => b.addEventListener('click', () => App.go(b.dataset.go)));
     $('#saveBtn').onclick = App.onSaveBtn;
-    $('#backBtn').onclick = () => { if (App.layers.length || App.cur !== 'home') history.back(); };
+    $('#backBtn').onclick = () => { if (App.layers.length) App.closeLayer(); else if (App.cur !== 'home') { if (App.hsOk !== false) history.back(); else App.go('home', true); } };
     $('#langBtn').onclick = () => App.setLang(App.lang === 'en' ? 'bn' : 'en');
     $('#themeBtn').onclick = () => App.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') App.closeModal(); });
@@ -261,16 +279,16 @@ const App = {
     setInterval(App.flushDrafts, 3000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flushDrafts(); });
     window.addEventListener('pagehide', App.flushDrafts);
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
     // install
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     const btns = $$('#installBtn,#heroInstall'); App.standalone = standalone;
     if (standalone) btns.forEach(b => b.classList.add('hidden'));
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); App.deferred = e; });
-    window.addEventListener('appinstalled', () => { App.deferred = null; btns.forEach(b => b.classList.add('hidden')); App.toast('\u2705 ' + App.t('installed')); });
+    window.addEventListener('appinstalled', () => { App.deferred = null; btns.forEach(b => b.classList.add('hidden')); App.toast(App.t('installed')); });
     btns.forEach(b => b.onclick = App.install);
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
-    const h = location.hash.slice(1); history.replaceState({ v: 'home', l: 0 }, '', '#home');
+    if ('serviceWorker' in navigator && !window.OT_REVIEW) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
+    const h = location.hash.slice(1); App.hs('replaceState', { v: 'home', l: 0 }, '#home');
     await App.go('home', true); App.renderRecent(); if (App.missing.length) App.showMissing(); else if (App.tools[h]) App.go(h);
   },
 };
